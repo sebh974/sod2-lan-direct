@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+
+# Fichiers du jeu : jamais dans le dépôt
+*.exe
+*.dll
+*.pak
+*.sav
+
+# Construction et journaux
+build/
+dist/
+*.spec
+*.log
