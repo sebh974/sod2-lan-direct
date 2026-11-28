@@ -26,7 +26,7 @@ The stock co-op routes all traffic through a relay server, even between two PCs 
 | What | Status |
 |---|---|
 | 4-player co-op on a local network | validated (movement, combat, looting, saves, 56 minutes without a crash) |
-| Purchased Steam edition | **TO BE COMPLETED BY SEB: number of players and conditions of the 27 Nov test** |
+| Purchased Steam edition | tested successfully on a local network |
 | Over the internet (port forwarding) | **not tried yet** |
 | More than 4 players | not possible: with 5, the host crashes |
 

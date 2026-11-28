@@ -26,7 +26,7 @@ Le co-op d'origine fait passer tout le trafic par un serveur relais, même entre
 | Quoi | État |
 |---|---|
 | Co-op à 4 joueurs en réseau local | validé (déplacement, combat, fouille, sauvegardes, 56 minutes sans plantage) |
-| Édition Steam achetée | **À COMPLÉTER PAR SEB : nombre de joueurs et conditions de l'essai du 27/11** |
+| Édition Steam achetée | essai réussi en réseau local |
 | Par internet (redirection de port) | **pas encore essayé** |
 | Plus de 4 joueurs | impossible : à 5, l'hôte plante |
 
