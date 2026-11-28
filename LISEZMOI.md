@@ -30,6 +30,10 @@ Le co-op d'origine fait passer tout le trafic par un serveur relais, même entre
 | Par internet (redirection de port) | **pas encore essayé** |
 | Plus de 4 joueurs | impossible : à 5, l'hôte plante |
 
+## Téléchargement
+
+Le programme tout prêt, `SOD2-LAN.exe`, est sur la page [Releases](https://github.com/sebh974/sod2-lan-direct/releases). Il n'y a rien à installer : un seul fichier, à lancer.
+
 ## Mode d'emploi
 
 1. Chaque joueur lance le jeu normalement et va jusqu'au **menu principal** (pas l'écran « Appuyez sur une touche »). Sur Steam, le jeu exige la connexion au compte Xbox pour atteindre ce menu.

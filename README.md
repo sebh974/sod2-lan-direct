@@ -30,6 +30,10 @@ The stock co-op routes all traffic through a relay server, even between two PCs 
 | Over the internet (port forwarding) | **not tried yet** |
 | More than 4 players | not possible: with 5, the host crashes |
 
+## Download
+
+The ready-made program, `SOD2-LAN.exe`, is on the [Releases](https://github.com/sebh974/sod2-lan-direct/releases) page. Nothing to install: a single file to run.
+
 ## How to use
 
 The launcher's interface is in French; the button names below are the ones shown on screen.
