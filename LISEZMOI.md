@@ -27,7 +27,7 @@ Le co-op d'origine fait passer tout le trafic par un serveur relais, même entre
 |---|---|
 | Co-op à 4 joueurs en réseau local | validé (déplacement, combat, fouille, sauvegardes, 56 minutes sans plantage) |
 | Édition Steam achetée | essai réussi en réseau local |
-| Par internet (redirection de port) | **pas encore essayé** |
+| Par internet (redirection de port) | essayé avec succès à 2 joueurs, édition Steam des deux côtés, deux connexions du même opérateur (3 à 5 ms de latence). Pas encore essayé entre régions éloignées ni à plus de 2 joueurs |
 | Plus de 4 joueurs | impossible : à 5, l'hôte plante |
 
 ## Téléchargement
@@ -48,7 +48,7 @@ Pour changer de rôle (hôte ou invité), ou pour réhéberger, il faut relancer
 
 ### Par internet
 
-L'hôte donne son adresse IP publique et redirige le **port UDP 7777** de sa box vers son PC. Cette partie n'a pas encore été essayée.
+L'hôte donne son adresse IP publique et redirige le **port UDP 7777** de sa box vers son PC.
 
 ### L'option « Monde libre » (hôte)
 

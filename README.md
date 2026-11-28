@@ -27,7 +27,7 @@ The stock co-op routes all traffic through a relay server, even between two PCs 
 |---|---|
 | 4-player co-op on a local network | validated (movement, combat, looting, saves, 56 minutes without a crash) |
 | Purchased Steam edition | tested successfully on a local network |
-| Over the internet (port forwarding) | **not tried yet** |
+| Over the internet (port forwarding) | tested successfully with 2 players, Steam edition on both sides, two connections from the same provider (3 to 5 ms of latency). Not tried yet between distant regions or with more than 2 players |
 | More than 4 players | not possible: with 5, the host crashes |
 
 ## Download
@@ -50,7 +50,7 @@ To switch role (host or guest), or to host again, restart the game.
 
 ### Over the internet
 
-The host gives their public IP address and forwards **UDP port 7777** on their router to their PC. This has not been tried yet.
+The host gives their public IP address and forwards **UDP port 7777** on their router to their PC.
 
 ### The "Monde libre" (free world) option, host side
 
