@@ -34,6 +34,8 @@ The stock co-op routes all traffic through a relay server, even between two PCs 
 
 The ready-made program, `SOD2-LAN.exe`, is on the [Releases](https://github.com/sebh974/sod2-lan-direct/releases) page. Nothing to install: a single file to run.
 
+It is also on [Nexus Mods](https://www.nexusmods.com/stateofdecay2/mods/1810), same file.
+
 ## How to use
 
 The launcher's interface is in French; the button names below are the ones shown on screen.

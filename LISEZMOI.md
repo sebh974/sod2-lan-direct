@@ -34,6 +34,8 @@ Le co-op d'origine fait passer tout le trafic par un serveur relais, même entre
 
 Le programme tout prêt, `SOD2-LAN.exe`, est sur la page [Releases](https://github.com/sebh974/sod2-lan-direct/releases). Il n'y a rien à installer : un seul fichier, à lancer.
 
+Il est aussi sur [Nexus Mods](https://www.nexusmods.com/stateofdecay2/mods/1810), même fichier.
+
 ## Mode d'emploi
 
 1. Chaque joueur lance le jeu normalement et va jusqu'au **menu principal** (pas l'écran « Appuyez sur une touche »). Sur Steam, le jeu exige la connexion au compte Xbox pour atteindre ce menu.
