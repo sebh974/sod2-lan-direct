@@ -23,7 +23,7 @@ from tkinter import messagebox, scrolledtext
 
 import frida
 
-VERSION = "v5e"
+VERSION = "v5f"
 APP = "SOD2 LAN " + VERSION
 PROC = "StateOfDecay2-Win64-Shipping.exe"
 PORT = 7777

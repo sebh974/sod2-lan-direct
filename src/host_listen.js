@@ -203,13 +203,46 @@ else {
 //   N'agit que sur les composants créés APRÈS activation (activer avant l'arrivée des invités).
 // Monde vivant : UWorldComposition::UpdateStreamingState (0x20be430) teste l'octet this+0x60 (à 0x20be5d9) :
 //   0 = tuiles chargées autour des joueurs LOCAUX seulement ; != 0 = autour de tous les PlayerControllers (World+0x188).
+// Garde-fous de la laisse (v5f) : deux fonctions de UTetherComponent lisent this+0x118 sans tester le nul et plantent
+//   l'hôte quand la laisse est coupée (plantage du 29/11 : commande radio « Unstuck » d'un invité, lecture de 0xf8 à 0x700558).
+//   0x700500 (appelée 3 fois par la recherche de point de déblocage 0x6808xx) : 1 = point accepté -> renvoie 1.
+//   0x7004e0 (rayon de la laisse, lu à 0x680ca6) : renvoie TETHER_FREE_RADIUS (pas de contrainte).
 var OPT = {
   tetherStore: [0x7013fa,  '4889bb180100004885ff7544'],
+  tetherPtOk:  [0x700500,  '48895c2408574883ec30488bda488bf9'],
+  tetherRad:   [0x7004e0,  '488b8118010000f30f1080f8000000f3'],
   streamTest:  [0x20be5d9, '41387c24600f84e5000000']
 };
 var WC_OFF = 0x910, WC_FLAG = 0x60, WC_VT = 0x3bd81f8, PC_NUM_OFF = 0x190;
 var tetherOff = false, tetherHooked = false, tetherN = 0;
 function optGuard(k) { return hex(base.add(OPT[k][0]), OPT[k][1].length / 2) === OPT[k][1]; }
+var TETHER_FREE_RADIUS = 1.0e7, tetherGuardN = 0;
+function tetherGuards() {
+  var r = [];
+  if (optGuard('tetherPtOk')) {
+    var a = base.add(OPT.tetherPtOk[0]), orig = new NativeFunction(a, 'uint8', ['pointer', 'pointer']);
+    Interceptor.replace(a, new NativeCallback(function (self, pt) {
+      if (self.add(0x118).readPointer().isNull()) {
+        if (++tetherGuardN === 1) send({ t: 'TETHER_GUARD', time: ts(), info: 'déblocage sans laisse : point accepté (plantage évité)' });
+        return 1;
+      }
+      return orig(self, pt);
+    }, 'uint8', ['pointer', 'pointer']));
+    r.push('tetherPtOk');
+  }
+  if (optGuard('tetherRad')) {
+    var b = base.add(OPT.tetherRad[0]), origR = new NativeFunction(b, 'float', ['pointer']);
+    Interceptor.replace(b, new NativeCallback(function (self) {
+      if (self.add(0x118).readPointer().isNull()) {
+        if (++tetherGuardN === 1) send({ t: 'TETHER_GUARD', time: ts(), info: 'rayon de laisse lu sans laisse : rayon libre (plantage évité)' });
+        return TETHER_FREE_RADIUS;
+      }
+      return origR(self);
+    }, 'float', ['pointer']));
+    r.push('tetherRad');
+  }
+  send({ t: 'TETHER_GUARDS', time: ts(), info: r.length === 2 ? 'garde-fous de la laisse posés' : 'garde-fous incomplets : ' + JSON.stringify(r) });
+}
 function curWorld() {
   if (!findWorldRef) return null;
   try { return findWorldRef(); } catch (e) { return null; }
@@ -397,6 +430,7 @@ rpc.exports = {
         if (++tetherN === 1) send({ t: 'TETHER_OFF', time: ts(), info: 'UTetherComponent::BeginPlay : manager ignoré (invité sans laisse)' });
       });
       tetherHooked = true;
+      tetherGuards();
     }
     tetherOff = !!off;
     return { tetherOff: tetherOff, bloques: tetherN };
